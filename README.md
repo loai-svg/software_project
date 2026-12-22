@@ -1,36 +1,47 @@
 # Online Quiz & Auto-Grading System
 
-CSAI 203 - Introduction to Software Engineering, Fall 2026 (Team 1)
+CSAI 203 - Introduction to Software Engineering, Fall 2026 (Team 11)
 
-## Team Members
+## Team
 - Abdelrahman Sabry - 202612548
 - Mohamed Ismael - 202402049
 - Saeed Mohamed (Representative) - 202400436
 - Loai Mohamed - 202400433
 
-## Description
-A browser-based platform where instructors build question banks and timed quizzes, and students take assessments with auto-graded results.
-
 ## Documents
-- [SRS (Phase 2)](docs/phase2_srs/CSAI203_SRS_Team1_202400436.pdf)
-- [Design Document (Phase 3)](docs/phase3_design/CSAI203_Design_Team1_202400436.pdf)
-- [Design Diagrams (draw.io)](docs/phase3_design/CSAI203_Design_Diagrams_Team1.drawio)
+- Phase 2 SRS: `docs/phase2_srs/CSAI203_SRS_Team11_202400436.pdf`
+- Phase 3 Design: `docs/phase3_design/CSAI203_Design_Team11_202400436.pdf`
+- Final Project Report: `docs/FinalReport.pdf`
 
 ## Repository Structure
-- `controllers/` - Controller layer: Flask blueprints and request handling (one file per team part)
-- `models/` - Model layer: users, audit trail, demo data, bonus services
-- `database/` - SQLite connection helpers and schema
-- `views/` - View layer: Jinja2 pages
-- `static/` - CSS and JavaScript
-- `docs/` - SRS, design document, diagrams and team division (`docs/team_parts/`)
-- `tests/` - test cases
-- `deployment/` - deployment instructions and configuration
-- `app.py` - application entry point, `config.py` - configuration
 
-## Setup
+- `src/` - application code
+  - `src/controllers/` - Flask Blueprints and request handling
+  - `src/models/` - model functions and business rules
+  - `src/database/` - SQLite connection and schema
+  - `src/repositories/` - persistence for Phase 5 workflows
+  - `src/adapters/` - CSV input and output conversion
+  - `src/services/` - grading strategies
+  - `src/views/` - Jinja templates
+  - `src/static/` - CSS and JavaScript
+- `tests/` - automated tests
+- `docs/` - project documents
+- `deployment/` - deployment instructions and configuration
+
+## Local setup (PowerShell)
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python src/app.py
 ```
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python app.py          # open http://127.0.0.1:8000
-.venv/bin/python -m unittest discover -s tests -v
+Open http://127.0.0.1:8000. Run tests with `$env:PYTHONPATH='src'; python -m unittest discover -s tests -v`.
+
+## Docker
+```powershell
+docker build -t quiz-app .
+docker run --rm -p 8000:8000 -e QUIZ_SESSION_SECRET=replace-with-a-long-random-value -e QUIZ_DB=/data/quiz.sqlite3 -v quiz-data:/data quiz-app
 ```
+Open http://localhost:8000. In deployment, use a private session secret, enable secure cookies behind HTTPS, and back up the database volume.
+
+The seed data contains synthetic demo accounts for an administrator, instructor, and student. These demo credentials are defined in `src/models/seed.py` and must not be used in production.
